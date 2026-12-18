@@ -6,13 +6,13 @@
   "kendall_pooled_macro": 0.23809523809523814
  },
  "xd": {
-  "n_detectors": 7,
-  "spearman_pooled_within": 0.3571428571428572,
-  "spearman_pooled_macro": 0.3214285714285715,
-  "kendall_pooled_macro": 0.23809523809523814
+  "n_detectors": 8,
+  "spearman_pooled_within": 0.2380952380952381,
+  "spearman_pooled_macro": 0.2142857142857143,
+  "kendall_pooled_macro": 0.14285714285714285
  },
  "_meta": {
-  "git": "8705d44",
-  "time": "2026-12-03 02:32:11"
+  "git": "0bce960-dirty",
+  "time": "2026-12-18 16:49:16"
  }
 }

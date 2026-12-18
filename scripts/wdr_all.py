@@ -19,6 +19,11 @@ from vadlf.eval.metrics import wdr  # noqa
 from vadlf.utils import write_json  # noqa
 
 
+# Registry entries added after this analysis was run (Qwen3-VL-8B teacher); they are not part of it, so the results
+# JSON is reproduced exactly from the released scores.
+LATER = {"lfmil_T8b", "vadclip_T8b", "dsanet_T8b"}
+
+
 def family(run):
     return re.sub(r"_s\d+$", "", run)
 
@@ -27,7 +32,7 @@ def files(ds):
     """Registry detectors (the paper's detector set) plus the training-free probes."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import registry as reg
-    out = [str(f) for k in reg.R for f in reg.files(k, ds)]
+    out = [str(f) for k in reg.R if k not in LATER for f in reg.files(k, ds)]
     out += glob.glob(str(ROOT / f"results/probe_test/scores_{ds}_*.npz"))
     return sorted(out)
 

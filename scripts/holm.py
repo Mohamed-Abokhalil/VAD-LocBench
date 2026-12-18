@@ -8,6 +8,7 @@ Metrics: micro (AUC; AP on XD), within_auroc, macro_auroc, event_map_avg. Two-le
 (same videos for both sides) and, independently, the seeds of each multi-seed family; XD/SH additionally report a
 cluster bootstrap (source movie / camera scene) as a sensitivity analysis. Writes results/significance/holm.json
 """
+import functools
 import json
 import sys
 from pathlib import Path
@@ -90,12 +91,23 @@ def compare(a, b, ds, cluster=False):
     return out
 
 
-def _sig(a, b, ds):
-    """Cache key: comparison + the exact score files used (so reruns only recompute changed comparisons)."""
+@functools.lru_cache(maxsize=None)
+def _file_sig(f):
+    """Hash of the score arrays of one file (metadata excluded): identical on every machine and after re-download."""
     import hashlib
-    fs = [str(f) for f in reg.files(a, ds)] + ["|"] + [str(f) for f in reg.files(b, ds)]
-    st = [f"{f}:{Path(f).stat().st_mtime_ns}" if f != "|" else f for f in fs]
-    return hashlib.sha1(("\n".join(st) + f"\nB={B}\nv2").encode()).hexdigest()[:16]
+    d = np.load(f, allow_pickle=False)
+    h = hashlib.sha1()
+    for k in sorted(d.files):
+        if k != "__meta__":
+            h.update(k.encode()); h.update(np.ascontiguousarray(d[k]).tobytes())
+    return h.hexdigest()
+
+
+def _sig(a, b, ds):
+    """Cache key: comparison + the content of the score files used (so reruns only recompute changed comparisons)."""
+    import hashlib
+    fs = [_file_sig(str(f)) for f in reg.files(a, ds)] + ["|"] + [_file_sig(str(f)) for f in reg.files(b, ds)]
+    return hashlib.sha1(("\n".join(fs) + f"\nB={B}").encode()).hexdigest()[:16]
 
 
 def compare_cached(args):

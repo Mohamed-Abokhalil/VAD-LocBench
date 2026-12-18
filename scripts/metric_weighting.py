@@ -26,11 +26,16 @@ from vadlf.eval.io import load_gt, load_scores, build_videos  # noqa
 from vadlf.utils import write_json  # noqa
 
 
+# Registry entries added after this analysis was run (Qwen3-VL-8B teacher); they are not part of it, so the results
+# JSON is reproduced exactly from the released scores.
+LATER = {"lfmil_T8b", "vadclip_T8b", "dsanet_T8b"}
+
+
 def score_files(ds):
-    """All score files of all detectors in the registry (the detector set of the paper)."""
+    """All score files of the registry detectors analysed in the paper (without the later 8B-teacher entries)."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import registry as reg
-    return sorted(str(f) for k in reg.R for f in reg.files(k, ds))
+    return sorted(str(f) for k in reg.R if k not in LATER for f in reg.files(k, ds))
 
 
 def main(B=2000):

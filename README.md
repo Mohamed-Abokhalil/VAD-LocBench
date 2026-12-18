@@ -18,7 +18,8 @@ contains:
   the **caption-derived UCF-Crime validation labels** (`data/annotations/ucf/val_caption_labels.json`, rule in
   `docs/CAPTION_RULE.md`).
 
-The per-frame scores of every evaluated detector (172 files) and the common-axis ground truth are distributed as
+The per-frame scores of every evaluated detector (172 files) and of the training-free probes (15 files), and the
+common-axis ground truth, are distributed as
 GitHub Release assets (`vadlf_scores.zip`, `vadlf_gt.zip`, `MANIFEST.csv`) of this repository; see
 [Released scores](#released-scores). Datasets, features, videos, third-party code and weights are not redistributed.
 

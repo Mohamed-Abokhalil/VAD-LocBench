@@ -352,6 +352,6 @@
  "_meta": {
   "git": "bce915f-dirty",
   "time": "2026-12-04 13:05:07",
-  "note": "P0-3: caption rule vs official UCF test GT; labels committed before comparison"
+  "note": "Caption rule vs official UCF test GT; labels committed before comparison"
  }
 }

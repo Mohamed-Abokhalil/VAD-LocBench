@@ -72,7 +72,7 @@ def event_sensitivity():
 
 def rank_corr():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("mf", ROOT / "scripts/make_figures.py")
+    spec = importlib.util.spec_from_file_location("mf", ROOT / "scripts/core_detectors.py")
     mf = importlib.util.module_from_spec(spec); spec.loader.exec_module(mf)
     rows = mf.collect()
     res = {}

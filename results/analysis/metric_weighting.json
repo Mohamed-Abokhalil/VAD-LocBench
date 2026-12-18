@@ -1613,6 +1613,6 @@
  "_meta": {
   "git": "bce915f-dirty",
   "time": "2026-12-04 13:06:35",
-  "note": "P0-2 pair-weighting analysis (test GT, all score files)"
+  "note": "Pair-weighting analysis (test GT, all score files)"
  }
 }

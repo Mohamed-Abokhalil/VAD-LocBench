@@ -634,6 +634,6 @@
  "_meta": {
   "git": "bce915f-dirty",
   "time": "2026-12-04 13:07:09",
-  "note": "P1-3, WDR on test with video labels only (pre-registered)"
+  "note": "WDR on test with video labels only (pre-registered)"
  }
 }

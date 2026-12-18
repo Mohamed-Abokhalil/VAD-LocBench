@@ -57,6 +57,7 @@ def main():
             files = ", ".join(f"[{i}](../{p.relative_to(ROOT).as_posix()})" for i, (p, _) in enumerate(runs))
             lines.append(f"| {exp} | {tag} | {len(runs)} | " + " | ".join(cells) + f" | {files} |")
         lines.append("")
+    (ROOT / "outputs").mkdir(exist_ok=True)
     (ROOT / "outputs/results_table.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
 
