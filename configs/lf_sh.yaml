@@ -1,0 +1,27 @@
+# Localization-faithful model, default config (shared across datasets unless overridden)
+bb: clip
+d: 256
+layers: 2
+heads: 4
+window: 8
+drop: 0.1
+mode: add
+norm: center
+epochs: 10
+batch: 64
+lr: 0.0002
+wd: 0.001
+warmup_epochs: 1
+w_mil: 1.0
+w_vid: 1.0
+w_final: 1.0
+w_rank: 1.0
+w_flat: 0.1
+w_tv: 0.0
+rank_pos: 0.1
+rank_neg: 0.5
+rank_tau: 1.0
+teacher: ema
+ema: 0.99
+teacher_src: a+l
+ds: sh

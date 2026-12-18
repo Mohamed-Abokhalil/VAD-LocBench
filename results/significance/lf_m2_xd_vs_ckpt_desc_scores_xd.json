@@ -1,0 +1,48 @@
+{
+ "ours": [
+  "results\\lf_m2_xd_s0\\scores_xd.npz",
+  "results\\lf_m2_xd_s1\\scores_xd.npz",
+  "results\\lf_m2_xd_s2\\scores_xd.npz",
+  "results\\lf_m2_xd_s3\\scores_xd.npz",
+  "results\\lf_m2_xd_s4\\scores_xd.npz"
+ ],
+ "base": "ckpt_desc/scores_xd.npz",
+ "n_seeds": 5,
+ "n_boot": 1000,
+ "results": {
+  "micro_auroc": {
+   "delta": -0.019412331730307764,
+   "ci_lo": -0.025851068254107053,
+   "ci_hi": -0.012611522606266055,
+   "p": 0.0
+  },
+  "micro_ap": {
+   "delta": -0.09371767100576878,
+   "ci_lo": -0.11581338972075361,
+   "ci_hi": -0.070829468467472,
+   "p": 0.0
+  },
+  "within_auroc": {
+   "delta": 0.00036469426379481806,
+   "ci_lo": -0.028850658665988252,
+   "ci_hi": 0.023931413105770533,
+   "p": 0.9
+  },
+  "macro_auroc": {
+   "delta": 0.033437504655802974,
+   "ci_lo": 0.01913883240738113,
+   "ci_hi": 0.047716365830900234,
+   "p": 0.0
+  },
+  "event_map_avg": {
+   "delta": -0.012492592358958499,
+   "ci_lo": -0.027587749740018198,
+   "ci_hi": 0.003558979702322697,
+   "p": 0.14
+  }
+ },
+ "_meta": {
+  "git": "3614997",
+  "time": "2026-12-03 02:09:24"
+ }
+}

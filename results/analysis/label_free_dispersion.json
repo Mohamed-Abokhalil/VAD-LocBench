@@ -1,0 +1,114 @@
+{
+ "lf_m0_sh": [
+  {
+   "run": "lf_m0_sh_s0",
+   "val_anom_within_std": 0.001472284037542219,
+   "test_within": 0.6212239762310076
+  },
+  {
+   "run": "lf_m0_sh_s1",
+   "val_anom_within_std": 0.0018880411807913333,
+   "test_within": 0.4659008004060184
+  },
+  {
+   "run": "lf_m0_sh_s2",
+   "val_anom_within_std": 0.0020346035210726163,
+   "test_within": 0.46626029584359835
+  },
+  {
+   "run": "lf_m0_sh_s3",
+   "val_anom_within_std": 0.001662428743050744,
+   "test_within": 0.4108239846897237
+  },
+  {
+   "run": "lf_m0_sh_s4",
+   "val_anom_within_std": 0.002522278383063773,
+   "test_within": 0.5974867039555072
+  }
+ ],
+ "lf_m0i3d_sh": [
+  {
+   "run": "lf_m0i3d_sh_s0",
+   "val_anom_within_std": 0.09633099474012852,
+   "test_within": 0.642825422671474
+  },
+  {
+   "run": "lf_m0i3d_sh_s1",
+   "val_anom_within_std": 0.1005981219932437,
+   "test_within": 0.7419615762817598
+  },
+  {
+   "run": "lf_m0i3d_sh_s2",
+   "val_anom_within_std": 0.07395868375897408,
+   "test_within": 0.6645431764593929
+  },
+  {
+   "run": "lf_m0i3d_sh_s3",
+   "val_anom_within_std": 0.053393369230131306,
+   "test_within": 0.7593442380282732
+  },
+  {
+   "run": "lf_m0i3d_sh_s4",
+   "val_anom_within_std": 0.09119915713866551,
+   "test_within": 0.6825496685240597
+  }
+ ],
+ "lf_m0_ucf": [
+  {
+   "run": "lf_m0_ucf_s0",
+   "val_anom_within_std": 0.10653996755377677,
+   "test_within": 0.7489939471586952
+  },
+  {
+   "run": "lf_m0_ucf_s1",
+   "val_anom_within_std": 0.09786316988948841,
+   "test_within": 0.712595530786218
+  },
+  {
+   "run": "lf_m0_ucf_s2",
+   "val_anom_within_std": 0.12799716547399045,
+   "test_within": 0.7691605083286193
+  },
+  {
+   "run": "lf_m0_ucf_s3",
+   "val_anom_within_std": 0.09464214928943585,
+   "test_within": 0.7503577412159138
+  },
+  {
+   "run": "lf_m0_ucf_s4",
+   "val_anom_within_std": 0.10863362899869977,
+   "test_within": 0.7274878831858872
+  }
+ ],
+ "lf_m0_xd": [
+  {
+   "run": "lf_m0_xd_s0",
+   "val_anom_within_std": 0.23145125916710607,
+   "test_within": 0.8293268560577906
+  },
+  {
+   "run": "lf_m0_xd_s1",
+   "val_anom_within_std": 0.2455404720665818,
+   "test_within": 0.8265526935999408
+  },
+  {
+   "run": "lf_m0_xd_s2",
+   "val_anom_within_std": 0.23850614972481574,
+   "test_within": 0.8241312901100732
+  },
+  {
+   "run": "lf_m0_xd_s3",
+   "val_anom_within_std": 0.2432326561236685,
+   "test_within": 0.8326003304018849
+  },
+  {
+   "run": "lf_m0_xd_s4",
+   "val_anom_within_std": 0.21643278927162843,
+   "test_within": 0.8442016153735296
+  }
+ ],
+ "_meta": {
+  "git": "8705d44",
+  "time": "2026-12-03 02:35:11"
+ }
+}

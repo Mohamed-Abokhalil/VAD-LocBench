@@ -1,0 +1,3 @@
+{"date": "2026-12-04 04:50", "procedure": "git clone of the repo into work_tmp/clone; fresh venv (python -m venv); pip install -e (deps numpy, scipy, scikit-learn); pytest tests/test_eval.py; vadlf-eval on release/scores/xd/hypervd with release/gt/xd_test_gt.npz",
+ "pytest": "23 passed", "cli_hypervd_xd": {"micro_ap": 85.67, "within_auroc": 87.72, "macro_auroc": 83.58, "event_map_avg": 32.71},
+ "matches_repo_metrics": true}

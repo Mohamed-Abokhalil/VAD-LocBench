@@ -1,0 +1,150 @@
+{
+ "note": "Wall-clock GPU time of every job in scripts/queue_teacher8b.sh (one RTX 4090), from the queue's timing log.",
+ "unit": "seconds",
+ "jobs": [
+  {
+   "step": "teacher8b_ucf",
+   "start": "2026-12-09 09:24:33",
+   "end": "2026-12-09 10:28:59",
+   "seconds": 3866
+  },
+  {
+   "step": "lf_m1b8_ucf_s0",
+   "start": "2026-12-09 10:28:59",
+   "end": "2026-12-09 10:32:38",
+   "seconds": 219
+  },
+  {
+   "step": "lf_m1b8_ucf_s1",
+   "start": "2026-12-09 10:32:38",
+   "end": "2026-12-09 10:35:21",
+   "seconds": 163
+  },
+  {
+   "step": "lf_m1b8_ucf_s2",
+   "start": "2026-12-09 10:35:21",
+   "end": "2026-12-09 10:37:39",
+   "seconds": 138
+  },
+  {
+   "step": "lf_m1b8_ucf_s3",
+   "start": "2026-12-09 10:37:39",
+   "end": "2026-12-09 10:39:42",
+   "seconds": 123
+  },
+  {
+   "step": "lf_m1b8_ucf_s4",
+   "start": "2026-12-09 10:39:42",
+   "end": "2026-12-09 10:41:42",
+   "seconds": 120
+  },
+  {
+   "step": "plug_vadclip_ucf_T8b_s0",
+   "start": "2026-12-09 10:41:42",
+   "end": "2026-12-09 10:49:59",
+   "seconds": 497
+  },
+  {
+   "step": "plug_vadclip_ucf_T8b_s1",
+   "start": "2026-12-09 10:49:59",
+   "end": "2026-12-09 10:58:05",
+   "seconds": 486
+  },
+  {
+   "step": "plug_vadclip_ucf_T8b_s2",
+   "start": "2026-12-09 10:58:05",
+   "end": "2026-12-09 11:06:17",
+   "seconds": 492
+  },
+  {
+   "step": "plug_dsanet_ucf_T8b_s0",
+   "start": "2026-12-09 11:06:17",
+   "end": "2026-12-09 11:23:37",
+   "seconds": 1040
+  },
+  {
+   "step": "plug_dsanet_ucf_T8b_s1",
+   "start": "2026-12-09 11:23:37",
+   "end": "2026-12-09 11:40:52",
+   "seconds": 1035
+  },
+  {
+   "step": "plug_dsanet_ucf_T8b_s2",
+   "start": "2026-12-09 11:40:52",
+   "end": "2026-12-09 11:58:14",
+   "seconds": 1042
+  },
+  {
+   "step": "teacher8b_xd",
+   "start": "2026-12-09 11:58:14",
+   "end": "2026-12-09 13:57:19",
+   "seconds": 7145
+  },
+  {
+   "step": "lf_m1b8_xd_s0",
+   "start": "2026-12-09 13:57:20",
+   "end": "2026-12-09 14:06:52",
+   "seconds": 572
+  },
+  {
+   "step": "lf_m1b8_xd_s1",
+   "start": "2026-12-09 14:06:52",
+   "end": "2026-12-09 14:14:18",
+   "seconds": 445
+  },
+  {
+   "step": "lf_m1b8_xd_s2",
+   "start": "2026-12-09 14:14:18",
+   "end": "2026-12-09 14:18:29",
+   "seconds": 251
+  },
+  {
+   "step": "lf_m1b8_xd_s3",
+   "start": "2026-12-09 14:18:30",
+   "end": "2026-12-09 14:22:16",
+   "seconds": 227
+  },
+  {
+   "step": "lf_m1b8_xd_s4",
+   "start": "2026-12-09 14:22:16",
+   "end": "2026-12-09 14:25:59",
+   "seconds": 223
+  },
+  {
+   "step": "plug_vadclip_xd_T8b_s0",
+   "start": "2026-12-09 14:25:59",
+   "end": "2026-12-09 14:43:37",
+   "seconds": 1058
+  },
+  {
+   "step": "plug_vadclip_xd_T8b_s1",
+   "start": "2026-12-09 14:43:37",
+   "end": "2026-12-09 15:00:51",
+   "seconds": 1034
+  },
+  {
+   "step": "plug_vadclip_xd_T8b_s2",
+   "start": "2026-12-09 15:00:51",
+   "end": "2026-12-09 15:20:19",
+   "seconds": 1168
+  },
+  {
+   "step": "plug_dsanet_xd_T8b_s0",
+   "start": "2026-12-09 15:20:19",
+   "end": "2026-12-09 15:56:50",
+   "seconds": 2191
+  },
+  {
+   "step": "plug_dsanet_xd_T8b_s1",
+   "start": "2026-12-09 15:56:50",
+   "end": "2026-12-09 16:32:28",
+   "seconds": 2138
+  },
+  {
+   "step": "plug_dsanet_xd_T8b_s2",
+   "start": "2026-12-09 16:32:28",
+   "end": "2026-12-09 17:08:11",
+   "seconds": 2143
+  }
+ ]
+}

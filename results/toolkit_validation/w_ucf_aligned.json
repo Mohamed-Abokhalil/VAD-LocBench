@@ -1,0 +1,17 @@
+{
+ "dataset": "ucf",
+ "gt_variant": "aligned",
+ "n_videos": 290,
+ "n_frames": 1109888,
+ "n_pos": 84160.0,
+ "n_neg": 1025728.0,
+ "w_percent": 0.3883737657620778,
+ "reported_w_percent": 0.388,
+ "n_mixed": 140,
+ "n_anom": 140,
+ "oracle_const_micro_auroc": 0.9297152063719826,
+ "oracle_const_micro_ap": 0.5228595088039966,
+ "gt_source": "VadCLIP Temporal_Anomaly_Annotation.txt; len = n_snip*16 (VadCLIP make_gt_ucf.py)",
+ "git": "5895216",
+ "time": "2026-12-02 17:07:04"
+}

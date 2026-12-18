@@ -1,0 +1,17 @@
+{
+ "dataset": "ucf",
+ "gt_variant": "raw",
+ "n_videos": 290,
+ "n_frames": 1112032,
+ "n_pos": 84187.0,
+ "n_neg": 1027845.0,
+ "w_percent": 0.38815783602018117,
+ "reported_w_percent": 0.388,
+ "n_mixed": 140,
+ "n_anom": 140,
+ "oracle_const_micro_auroc": 0.9296231723546755,
+ "oracle_const_micro_ap": 0.5222293989795282,
+ "gt_source": "official annotation; len = frames.pkl frame count",
+ "git": "5895216",
+ "time": "2026-12-02 17:07:04"
+}

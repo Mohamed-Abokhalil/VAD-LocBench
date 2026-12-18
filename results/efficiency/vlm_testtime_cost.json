@@ -1,0 +1,14 @@
+{
+ "videos": 290,
+ "windows": 15721,
+ "gpu_seconds": 1418.9,
+ "test_video_hours": 10.276740740740742,
+ "vlm_seconds_per_video_minute": 2.3011511071387383,
+ "lfmil_head_seconds_per_video_minute": 0.0033036613464355468,
+ "ratio_vlm_over_lfmil_head": 696.5457006123048,
+ "note": "VLM time includes frame decoding/resizing; LF-MIL head time excludes CLIP feature extraction",
+ "lfmil_tta10_end_to_end_seconds_per_video_minute": 1.8165658002236704,
+ "ratio_vlm_over_lfmil_end_to_end": 1.2667590168522394,
+ "fusion_seconds_per_video_minute": 4.117716907362409,
+ "note2": "end-to-end LF-MIL = CLIP ViT-B/16 features of 10 crops + 10-crop head, excluding video decoding (results/efficiency/timing.json)"
+}

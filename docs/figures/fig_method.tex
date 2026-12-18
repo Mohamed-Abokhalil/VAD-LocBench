@@ -1,0 +1,160 @@
+% Method / protocol overview (drawn in the style of recent VAD overview figures: tinted rounded
+% modules, trapezoid frozen encoders, snowflake = frozen / flame = trained, thick block arrows for the main data flow,
+% dashed training-only paths, legend box). Okabe-Ito colours (colour-blind safe). No dataset images: inputs are drawn
+% as abstract frame stacks. Architecture as implemented in src/vadlf/models/lf.py and scripts/plugin_train.py.
+% Score strips are schematic (illustrative cell shades), not results.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{fontawesome5}
+\renewcommand{\familydefault}{\sfdefault}
+% print size: the figure is scaled by ~0.86 to \textwidth, so 7.5 pt here prints at ~6.4 pt
+\newcommand{\figfont}{\fontsize{7.5}{8.6}\selectfont}
+\newcommand{\figpanel}{\fontsize{8.8}{10}\selectfont}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc,shapes.geometric,shapes.misc,positioning}
+\definecolor{cblue}{HTML}{0072B2}
+\definecolor{corange}{HTML}{D55E00}
+\definecolor{cgreen}{HTML}{009E73}
+\definecolor{cpurple}{HTML}{CC79A7}
+\definecolor{cgrey}{HTML}{6E6E6E}
+\definecolor{closs}{HTML}{B2182B}
+\newcommand{\frz}{\textcolor{cblue!70!black}{\faSnowflake[regular]}}
+\newcommand{\trn}{\textcolor{corange}{\faFire}}
+\tikzset{
+  >={Stealth[length=3.2pt,width=3pt]},
+  mod/.style={draw=#1!80!black,fill=#1!14,rounded corners=3pt,align=center,inner sep=2pt,font=\figfont,
+              minimum height=9mm,line width=0.6pt},
+  mod/.default=cblue,
+  enc/.style={trapezium,trapezium angle=72,shape border rotate=270,draw=cgrey,fill=cgrey!12,line width=0.6pt,
+              align=center,font=\figfont,minimum height=12mm,inner sep=1pt,text width=12mm},
+  big/.style={-{Triangle[length=2.4mm,width=4.2mm]},line width=2.0mm,draw=black!22,shorten >=1pt,shorten <=1pt},
+  flow/.style={->,line width=0.65pt,draw=black!75},
+  train/.style={->,dashed,line width=0.75pt},
+  loss/.style={font=\figfont,text=closs,inner sep=1pt},
+  lossbox/.style={draw=closs,fill=closs!5,rounded corners=2pt,font=\figfont,align=center,inner sep=2.5pt,line width=0.6pt},
+  tag/.style={font=\figfont\bfseries,fill=#1!22,text=#1!55!black,inner sep=2.5pt,rounded corners=1pt,anchor=north east},
+  group/.style={draw=#1!70,dashed,rounded corners=4pt,line width=0.6pt,inner sep=4pt},
+  note/.style={font=\figfont,align=center,inner sep=1pt},
+  cell/.style={minimum width=2.4mm,minimum height=3.2mm,inner sep=0,draw=white,line width=0.3pt},
+}
+% abstract frame stack (no dataset imagery)
+\newcommand{\framestack}[3]{% #1 = centre, #2 = name, #3 = colour
+  \begin{scope}[shift={#1}]
+    \foreach \d in {0.16,0.08,0}{\draw[fill=#3!8,draw=#3!60!black,line width=0.45pt,rounded corners=0.6pt]
+      (-0.55+\d,-0.38+\d) rectangle (0.45+\d,0.38+\d);}
+    \node[text=#3!55!black,font=\small] at (-0.05,0) {\faFilm};
+    \coordinate (#2) at (0.08,0.08);
+    \coordinate (#2e) at (0.61,0.08);
+  \end{scope}}
+% score strip of 10 cells, shades given as a list
+\newcommand{\strip}[4]{% #1 = left anchor, #2 = colour, #3 = shades, #4 = name
+  \begin{scope}[shift={#1}]
+    \foreach \s [count=\i] in {#3}{\node[cell,fill=#2!\s] at (\i*0.24,0) {};}
+    \node[draw=#2!60!black,line width=0.45pt,minimum width=24mm,minimum height=3.2mm,inner sep=0] (#4) at (1.32,0) {};
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}
+% =====================================================================================================
+% (a) LF-MIL detector, training and inference
+% =====================================================================================================
+\framestack{(0.6,0)}{vid}{cgrey}
+\node[note,below=1pt] at (0.6,-0.45) {untrimmed video\\weak label $y$};
+\node[enc] (clip) at (2.35,0) {\frz\\[1pt]CLIP\\ViT-B/16\\(or I3D)};
+\draw[big] (vide) -- (clip);
+% feature column x_t
+\foreach \k in {0,1,2,3}{\node[cell,minimum width=3.2mm,minimum height=2.5mm,fill=cblue!25,draw=cblue!60!black] at (3.75,0.42-\k*0.28) {};}
+\node[note,above] at (3.75,0.58) {$x_t$};
+\coordinate (feat) at (3.95,0);
+\draw[big] (2.98,0) -- (3.55,0);
+% concat junction
+\node[draw=corange,fill=white,circle,inner sep=0pt,minimum size=3.4mm,font=\figfont\bfseries,text=corange] (cat) at (4.5,0) {c};
+\draw[flow] (feat) -- (cat);
+% temporal encoder (trained)
+\node[mod,text width=13mm] (proj) at (5.85,0) {LayerNorm\\+ linear\\($d{=}256$)};
+\node[mod,text width=13mm] (conv) at (7.55,0) {temporal\\conv ($k{=}3$)\\+ residual};
+\node[mod,text width=17mm] (attn) at (9.4,0) {2$\times$ local\\self-attention\\($\pm 8$, 4 heads)};
+\node[mod,text width=12mm,fill=cblue!28] (head) at (11.05,0) {snippet\\head $\ell_t$};
+\draw[flow] (cat) -- (proj); \draw[flow] (proj) -- (conv); \draw[flow] (conv) -- (attn); \draw[flow] (attn) -- (head);
+\begin{scope}[on background layer]
+  \node[group=cblue,fit=(proj)(head),inner ysep=6pt] (lfg) {};
+\end{scope}
+\node[font=\figfont\bfseries,text=cblue!70!black,anchor=south west,inner sep=1pt] at (lfg.north west) {LF-MIL \trn};
+% output strip
+\strip{(12.2,0)}{cblue}{8,10,12,15,60,85,70,20,10,8}{outs}
+\draw[flow] (head) -- (outs.west);
+\node[note,above=1pt] at (outs.north) {frame scores};
+\node[note,below=1pt] at (outs.south) {test: mean of 10 crops};
+% MIL loss
+\node[lossbox,anchor=east] (lmil) at (10.3,-1.05) {\textcolor{closs}{$\mathcal{L}_{\rm MIL}$}: BCE of top-$k$ mean vs.\ $y$\\$k{=}\lfloor L/16\rfloor{+}1$};
+\draw[train,closs] ([xshift=-2mm]head.south) |- (lmil.east);
+% panel label
+\node[font=\figpanel\bfseries,anchor=west] at (-0.1,1.15) {(a) Detector: LF-MIL};
+% =====================================================================================================
+% (b) external within-video evidence
+% =====================================================================================================
+\node[font=\figpanel\bfseries,anchor=west] at (-0.1,-1.45) {(b) Plug-ins};
+% audio
+\node[text=corange!80!black,font=\normalsize] (spk) at (0.6,-2.15) {\faVolumeUp};
+\node[note,below=0pt] at (0.6,-2.4) {audio track};
+\node[enc,draw=corange!80!black,fill=corange!10,minimum height=9mm] (vgg) at (2.35,-2.15) {\frz\\VGGish};
+\draw[big,draw=corange!35] (spk) -- (vgg);
+\node[note,text=corange!70!black,anchor=west] (at) at (3.35,-2.15) {$a_t$};
+\draw[flow,corange] (2.8,-2.15) -- (at.west);
+\draw[flow,corange] (at.east) -| node[note,pos=0.78,right,text=corange!70!black]{concat $[x_t;a_t]$} (cat.south);
+% VLM teacher (offline, training only)
+\framestack{(0.6,-4.2)}{tvid}{cgreen}
+\node[note,below=1pt] (tvl) at (0.6,-4.65) {anomalous training\\video, class $c$};
+\node[mod=cgreen,text width=15mm] (win) at (2.55,-4.2) {windows of 8\\snippets (stride 4),\\4 frames each};
+\node[enc,draw=cgreen!70!black,fill=cgreen!10,text width=14mm,minimum height=13mm] (vlm) at (4.55,-4.2) {\frz\\Qwen3-VL\\(4B / 8B)};
+\node[draw=cgreen!70!black,fill=white,rounded rectangle,font=\figfont\itshape,inner sep=2pt] (q) at (4.55,-3.2) {``Is [$c$] happening?''};
+\draw[flow,cgreen!70!black] (q) -- (vlm.north);
+\node[mod=cgreen,text width=15.5mm] (read) at (6.6,-4.2) {probability-\\weighted\\yes/no $\to q_t$};
+\strip{(7.75,-4.2)}{cgreen}{10,15,25,70,90,80,40,12,8,10}{qs}
+\node[note,above=1pt] at (qs.north) {teacher scores $q_t$};
+% pair selection: top 20 % / bottom 40 %
+\node[lossbox,text width=40mm,fill=white] (lt) at (12.6,-4.2) {within-video ranking loss\\[1pt]$\mathcal P$: top 20\%,\ $\mathcal N$: bottom 40\% of $q_t$\\[2pt]\textcolor{closs}{$\mathcal L_{\rm T}{=}\underset{p\in\mathcal P,\,n\in\mathcal N}{\mathrm{mean}}\log\bigl(1{+}e^{\ell_n-\ell_p}\bigr)$}};
+\draw[flow,cgreen!70!black,dashed] (tvide) -- (win);
+\draw[flow,cgreen!70!black,dashed] (win) -- (vlm);
+\draw[flow,cgreen!70!black,dashed] (vlm) -- (read);
+\draw[flow,cgreen!70!black,dashed] (read) -- (qs.west);
+\draw[flow,cgreen!70!black,dashed] (qs.east) -- (lt);
+\begin{scope}[on background layer]
+  \node[group=cgreen,fill=cgreen!3,fit=(tvid)(tvl)(win)(vlm)(q)(lt)(qs),inner ysep=5pt] (tg) {};
+\end{scope}
+\node[tag=cgreen,anchor=north west] at (tg.north west -| 6.0,0) {VLM teacher: offline, training only};
+\draw[train,cblue!80!black] ([xshift=3mm]head.south) -- node[note,right,pos=0.42,text=cblue!70!black,align=left]{student scores $\ell_t$\\(total: $\mathcal L_{\rm MIL}{+}\lambda_{\rm T}\mathcal L_{\rm T}$)} ([xshift=3mm]head.south |- lt.north);
+% =====================================================================================================
+% (c) attachment to an existing detector
+% =====================================================================================================
+\node[font=\figpanel\bfseries,anchor=west] at (14.85,1.15) {(c) Plug-in to VadCLIP / DSANet};
+\node[mod=cgrey,text width=12mm] (cxf) at (15.55,0.1) {\frz~CLIP\\features $x_t$};
+\node[draw=corange,fill=white,circle,inner sep=0pt,minimum size=3.4mm,font=\figfont\bfseries,text=corange] (plus) at (16.75,0.1) {$+$};
+\node[mod=cgrey,fill=white,text width=14mm,minimum height=11mm] (det) at (18.35,0.1) {detector\\unchanged\\(own losses)};
+\node[note,text=corange!70!black] (res) at (16.75,-0.95) {$W\,\mathrm{LN}(a_t)$\\$W{=}0$ at init};
+\draw[flow] (cxf) -- (plus); \draw[flow] (plus) -- (det);
+\draw[flow,corange] (res.north) -- (plus.south);
+\node[lossbox,anchor=north] (ltc) at (18.75,-0.75) {$+\lambda_{\rm T}$\textcolor{closs}{$\mathcal L_{\rm T}$} on its\\snippet scores};
+\draw[train,closs] (det.south -| ltc.north) -- (ltc.north);
+% =====================================================================================================
+% (d) evaluation of a score file
+% =====================================================================================================
+\node[font=\figpanel\bfseries,anchor=west] at (14.85,-1.7) {(d) Evaluation of a score file};
+\node[mod=cpurple,text width=61mm,align=left,anchor=north west,inner sep=3pt,font=\figfont] (ev) at (14.85,-2.0) {%
+\textbf{pooled}: $\mathrm{Micro}{=}w\,\mathrm{Within}{+}(1{-}w)\,\mathrm{Cross}$, $w{<}0.4\%$\\[1pt]
+\textbf{per video}: Within (pair-weighted) and\\\phantom{\textbf{per video}: }Macro (plain mean) of per-video AUROCs\\[1pt]
+\textbf{events}: calibration-free event mAP\\[1pt]
+\textbf{checks}: shuffle test, WDR collapse statistic\\[1pt]
+\textbf{inference}: two-level bootstrap + Holm};
+% =====================================================================================================
+% legend
+% =====================================================================================================
+\node[draw=black!40,rounded corners=2pt,inner sep=3pt,font=\figfont,anchor=north west] at (-0.1,-5.75) {%
+\frz~frozen\quad \trn~trained\quad
+\tikz[baseline=-0.6ex]{\draw[big](0,0)--(7mm,0);}~features\quad
+\tikz[baseline=-0.5ex]{\draw[flow](0,0)--(5mm,0);}~training and inference\quad
+\tikz[baseline=-0.5ex]{\draw[train,black!75](0,0)--(5mm,0);}~training only\quad
+\tikz[baseline=0pt]{\draw[draw=closs,fill=closs!5,rounded corners=1pt,line width=0.6pt](0,0) rectangle (4mm,1.8mm);}~loss\quad
+\textcolor{cblue}{$\blacksquare$}~detector\quad \textcolor{corange}{$\blacksquare$}~audio\quad
+\textcolor{cgreen}{$\blacksquare$}~VLM teacher\quad \textcolor{cpurple}{$\blacksquare$}~evaluation};
+\end{tikzpicture}
+\end{document}

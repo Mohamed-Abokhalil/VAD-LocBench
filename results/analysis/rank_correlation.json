@@ -1,0 +1,18 @@
+{
+ "ucf": {
+  "n_detectors": 7,
+  "spearman_pooled_within": 0.42857142857142866,
+  "spearman_pooled_macro": 0.28571428571428575,
+  "kendall_pooled_macro": 0.23809523809523814
+ },
+ "xd": {
+  "n_detectors": 7,
+  "spearman_pooled_within": 0.3571428571428572,
+  "spearman_pooled_macro": 0.3214285714285715,
+  "kendall_pooled_macro": 0.23809523809523814
+ },
+ "_meta": {
+  "git": "8705d44",
+  "time": "2026-12-03 02:32:11"
+ }
+}

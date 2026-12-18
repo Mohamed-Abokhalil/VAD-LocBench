@@ -1,0 +1,17 @@
+{
+ "dataset": "xd",
+ "gt_variant": "aligned",
+ "n_videos": 800,
+ "n_frames": 2331296,
+ "n_pos": 537882.0,
+ "n_neg": 1793414.0,
+ "w_percent": 0.07104116482851094,
+ "reported_w_percent": 0.071,
+ "n_mixed": 475,
+ "n_anom": 500,
+ "oracle_const_micro_auroc": 0.9545289507135517,
+ "oracle_const_micro_ap": 0.8673730627306482,
+ "gt_source": "VadCLIP annotations.txt; len = n_snip*16 (VadCLIP make_gt_xd.py)",
+ "git": "5895216",
+ "time": "2026-12-02 17:11:56"
+}

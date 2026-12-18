@@ -1,0 +1,37 @@
+{
+ "ucf": {
+  "n_mixed": 140,
+  "neff_within": 18.59868505339675,
+  "top5_pair_share": 0.45125341798588897,
+  "lf_m1_ucf": {
+   "within_ci_width": 16.086006400118304,
+   "macro_ci_width": 7.898784834199423
+  },
+  "lf_m0_ucf": {
+   "within_ci_width": 16.996104316246466,
+   "macro_ci_width": 8.238093628977472
+  }
+ },
+ "xd": {
+  "n_mixed": 475,
+  "neff_within": 43.68100040990157,
+  "top5_pair_share": 0.27131459721670104,
+  "lf_m2_xd": {
+   "within_ci_width": 8.697992413157518,
+   "macro_ci_width": 3.6789704494581983
+  },
+  "lf_m0_xd": {
+   "within_ci_width": 8.87919489047409,
+   "macro_ci_width": 3.6844593638029606
+  }
+ },
+ "sh": {
+  "n_mixed": 43,
+  "neff_within": 28.330921168450068,
+  "top5_pair_share": 0.2997365902915085
+ },
+ "_meta": {
+  "git": "8705d44",
+  "time": "2026-12-03 02:32:10"
+ }
+}

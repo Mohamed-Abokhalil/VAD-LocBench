@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vadlf"
+version = "0.2.0"
+description = "Localization-faithful WS-VAD + shortcut-aware evaluation toolkit (vadlf.eval)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "scikit-learn"]
+readme = "docs/TOOLKIT.md"
+
+[project.scripts]
+vadlf-eval = "vadlf.eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

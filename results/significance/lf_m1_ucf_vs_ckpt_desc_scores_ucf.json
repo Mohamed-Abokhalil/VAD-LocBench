@@ -1,0 +1,48 @@
+{
+ "ours": [
+  "results\\lf_m1_ucf_s0\\scores_ucf.npz",
+  "results\\lf_m1_ucf_s1\\scores_ucf.npz",
+  "results\\lf_m1_ucf_s2\\scores_ucf.npz",
+  "results\\lf_m1_ucf_s3\\scores_ucf.npz",
+  "results\\lf_m1_ucf_s4\\scores_ucf.npz"
+ ],
+ "base": "ckpt_desc/scores_ucf.npz",
+ "n_seeds": 5,
+ "n_boot": 1000,
+ "results": {
+  "micro_auroc": {
+   "delta": -0.02344666976470433,
+   "ci_lo": -0.04747809095247273,
+   "ci_hi": -0.00017515390759285335,
+   "p": 0.05
+  },
+  "micro_ap": {
+   "delta": -0.03588027676398975,
+   "ci_lo": -0.11064742750211719,
+   "ci_hi": 0.03731370323129636,
+   "p": 0.344
+  },
+  "within_auroc": {
+   "delta": 0.011033364515063537,
+   "ci_lo": -0.06117055046716598,
+   "ci_hi": 0.06620214998362475,
+   "p": 0.702
+  },
+  "macro_auroc": {
+   "delta": 0.047271287292287134,
+   "ci_lo": 0.010399759445312707,
+   "ci_hi": 0.08390818336402656,
+   "p": 0.006
+  },
+  "event_map_avg": {
+   "delta": 0.003271893576382523,
+   "ci_lo": -0.02265039988525619,
+   "ci_hi": 0.02536390930675439,
+   "p": 0.842
+  }
+ },
+ "_meta": {
+  "git": "abb99da",
+  "time": "2026-12-03 02:21:12"
+ }
+}

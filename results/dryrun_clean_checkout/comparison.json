@@ -1,0 +1,36 @@
+{
+ "note": "clean git clone (work_tmp/clean) -> prepare sh, cache sh clip, train M0 sh seed 0; compared with results/lf_m0_sh_s0",
+ "comparison": {
+  "micro_auroc": [
+   0.9744021351561756,
+   0.9744021351561756,
+   true
+  ],
+  "micro_ap": [
+   0.5802364682428431,
+   0.5802364682428431,
+   true
+  ],
+  "within_auroc": [
+   0.6212239762310076,
+   0.6212239762310076,
+   true
+  ],
+  "macro_auroc": [
+   0.6597736864800913,
+   0.6597736864800913,
+   true
+  ],
+  "event_map_avg": [
+   0.3137768911798969,
+   0.3137768911798969,
+   true
+  ],
+  "frame_recall@fpr0.01": [
+   0.2821375186846039,
+   0.2821375186846039,
+   true
+  ]
+ },
+ "identical": true
+}

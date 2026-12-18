@@ -1,0 +1,159 @@
+{
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 0.4224236154928803,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.2037037037037037,
+   "crit": 1.0,
+   "sec": 2.2930564880371094
+  },
+  {
+   "epoch": 1,
+   "loss": 0.015281420992687344,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 4.162641763687134
+  },
+  {
+   "epoch": 2,
+   "loss": 0.004952810215763747,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 6.025718450546265
+  },
+  {
+   "epoch": 3,
+   "loss": 0.0031006620731204746,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 7.875369310379028
+  },
+  {
+   "epoch": 4,
+   "loss": 0.002288330567535013,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 9.729806661605835
+  },
+  {
+   "epoch": 5,
+   "loss": 0.001842787495115772,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 11.569342851638794
+  },
+  {
+   "epoch": 6,
+   "loss": 0.001603977248305455,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 13.443151235580444
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0014764973544515668,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 15.21856164932251
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0014145450375508517,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 17.164713859558105
+  },
+  {
+   "epoch": 9,
+   "loss": 0.0013994286477100105,
+   "val_vauc_max": 1.0,
+   "val_vauc_z": 0.0,
+   "crit": 1.0,
+   "sec": 19.052618503570557
+  }
+ ],
+ "selected_epoch": 0,
+ "best_crit": 1.0,
+ "best_val": {
+  "epoch": 0,
+  "loss": 0.4224236154928803,
+  "val_vauc_max": 1.0,
+  "val_vauc_z": 0.2037037037037037,
+  "crit": 1.0,
+  "sec": 2.2930564880371094
+ },
+ "n_params": 1548810,
+ "_meta": {
+  "git": "f2f64a4-dirty",
+  "time": "2026-12-03 02:00:10",
+  "cfg": {
+   "ds": "sh",
+   "bb": "clip",
+   "d": 256,
+   "layers": 2,
+   "heads": 4,
+   "window": 8,
+   "drop": 0.1,
+   "mode": "mil",
+   "norm": "center",
+   "epochs": 10,
+   "batch": 64,
+   "lr": 0.0002,
+   "wd": 0.001,
+   "warmup_epochs": 1,
+   "w_mil": 1.0,
+   "w_vid": 1.0,
+   "w_final": 1.0,
+   "w_rank": 1.0,
+   "w_flat": 0.1,
+   "w_tv": 0.0,
+   "rank_pos": 0.1,
+   "rank_neg": 0.5,
+   "rank_tau": 1.0,
+   "rank_gap": 0,
+   "rank_pairs": 64,
+   "teacher": "ema",
+   "ema": 0.99,
+   "teacher_src": "a+l",
+   "feat_noise": 0.0,
+   "criterion": "vauc",
+   "test_crop": null,
+   "train_split": "train_sub",
+   "val_split": "val",
+   "final_train": false,
+   "skip_test": false,
+   "w_cmil": 0.0,
+   "cmil_bottom": false,
+   "l_input": "shared",
+   "res_win": 16,
+   "w_lmil": 0.0,
+   "k_div": 16,
+   "w_bneg": 0.0,
+   "bneg_frac": 0.3,
+   "w_pl": 0.0,
+   "pl_hi": 0.7,
+   "pl_lo": 0.2,
+   "pl_start": 2,
+   "tta_crops": true,
+   "smooth_out": 0,
+   "delta_in": false,
+   "train_view": "pool",
+   "crop_prob": 0.5,
+   "vlm_teacher": "",
+   "w_vrank": 0.0,
+   "vrank_on": "l",
+   "vrank_pos": 0.2,
+   "vrank_neg": 0.4
+  },
+  "seed": 2
+ }
+}

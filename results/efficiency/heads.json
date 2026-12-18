@@ -1,0 +1,99 @@
+{
+ "lfmil": {
+  "model": "lfmil",
+  "params_total": 1548810,
+  "params_trainable": 1548810,
+  "flops_per_call": 458642432,
+  "ms_per_call": 3.303661346435547
+ },
+ "lfmil_tta": {
+  "model": "lfmil_tta",
+  "params_total": 1548810,
+  "params_trainable": 1548810,
+  "flops_per_call": 4586424320,
+  "ms_per_call": 18.643131256103516
+ },
+ "lfmil_av": {
+  "model": "lfmil_av",
+  "params_total": 1581834,
+  "params_trainable": 1581834,
+  "flops_per_call": 4754196480,
+  "ms_per_call": 18.831181526184082
+ },
+ "vadclip": {
+  "model": "vadclip",
+  "params_total": 162263043,
+  "params_trainable": 12642306,
+  "flops_per_call": 89267978240,
+  "ms_per_call": 10.165948867797852
+ },
+ "vadclip_av": {
+  "model": "vadclip_av",
+  "params_total": 162329347,
+  "params_trainable": 12708610,
+  "flops_per_call": 89301532672,
+  "ms_per_call": 10.337181091308594
+ },
+ "dsanet": {
+  "model": "dsanet",
+  "params_total": 193751619,
+  "params_trainable": 44130882,
+  "flops_per_call": null,
+  "ms_per_call": 6.82218074798584
+ },
+ "setas": {
+  "model": "setas",
+  "params_total": 193751619,
+  "params_trainable": 44130882,
+  "flops_per_call": 90964078592,
+  "ms_per_call": 2.734198570251465
+ },
+ "hlnet": {
+  "model": "hlnet",
+  "params_total": 842883,
+  "params_trainable": 842883,
+  "flops_per_call": 1010944330,
+  "ms_per_call": 2.800145149230957
+ },
+ "macil": {
+  "model": "macil",
+  "params_total": 347009,
+  "params_trainable": 347009,
+  "flops_per_call": 454458880,
+  "ms_per_call": 1.8601417541503906
+ },
+ "hypervd": {
+  "model": "hypervd",
+  "params_total": 607052,
+  "params_trainable": 607046,
+  "flops_per_call": 800783540,
+  "ms_per_call": 3.856015205383301
+ },
+ "clip_image": {
+  "model": "clip_image",
+  "params_total": 86192640,
+  "params_trainable": 0,
+  "flops_per_call": 35126906880,
+  "ms_per_call": 5.286164283752441
+ },
+ "vlm_teacher": {
+  "ucf": {
+   "gpu_hours": 2.6000833333333335,
+   "videos": 810
+  },
+  "sh": {
+   "gpu_hours": 0.05511111111111111,
+   "videos": 63
+  },
+  "xd": {
+   "gpu_hours": 1.5631388888888889,
+   "videos": 1904
+  }
+ },
+ "_meta": {
+  "git": "4e1c736-dirty",
+  "time": "2026-12-04 03:48:45",
+  "gpu": "RTX 4090",
+  "note": "1 video-minute = 113 snippets; fp32"
+ }
+}

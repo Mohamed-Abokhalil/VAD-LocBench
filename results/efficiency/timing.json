@@ -1,0 +1,13 @@
+{
+ "ours_1crop": 2.125401246191624,
+ "ours_tta10": 17.042540244929118,
+ "clip_vitb16_imgs_per_s": 625.1655785840135,
+ "clip_feature_ms_per_video_minute_10crop": 1799.5232599787414,
+ "end_to_end_ms_per_video_minute_ours_tta10_excl_decoding": 1816.5658002236705,
+ "vlm_teacher_gpu_hours_logged": 2.6000833333333335,
+ "vlm_teacher_videos_logged": 810,
+ "_meta": {
+  "git": "8705d44",
+  "time": "2026-12-03 02:36:08"
+ }
+}

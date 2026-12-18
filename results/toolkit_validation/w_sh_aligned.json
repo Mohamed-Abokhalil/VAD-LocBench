@@ -1,0 +1,17 @@
+{
+ "dataset": "sh",
+ "gt_variant": "aligned",
+ "n_videos": 199,
+ "n_frames": 142912,
+ "n_pos": 8028.0,
+ "n_neg": 134884.0,
+ "w_percent": 0.1397454628086416,
+ "reported_w_percent": 0.14,
+ "n_mixed": 43,
+ "n_anom": 44,
+ "oracle_const_micro_auroc": 0.9835483358436747,
+ "oracle_const_micro_ap": 0.7455125026878858,
+ "gt_source": "RTFM test_frame_mask; len = n_snip(I3D)*16, padded with last label (RTFM make_gt_sh.py)",
+ "git": "5895216",
+ "time": "2026-12-02 17:11:56"
+}

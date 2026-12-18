@@ -1,0 +1,67 @@
+{
+ "sh_W8_F4": {
+  "n": 63,
+  "within": 0.6414807242803966,
+  "macro": 0.6117032848567573
+ },
+ "sh_W8_F4_dec": {
+  "n": 63,
+  "within": 0.5791688950632936,
+  "macro": 0.56870018646205
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W16_F4_cls": {
+  "n": 94,
+  "within": 0.685394892875113,
+  "macro": 0.6767025633306015
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W16_F4_cls_dec": {
+  "n": 94,
+  "within": 0.5991594733564942,
+  "macro": 0.5834717414271613
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W4_F4_cls": {
+  "n": 94,
+  "within": 0.6810901714211484,
+  "macro": 0.6907937757866162
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W4_F4_cls_dec": {
+  "n": 94,
+  "within": 0.5859530723630781,
+  "macro": 0.5753223475782311
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W8_F4": {
+  "n": 94,
+  "within": 0.6586595840882112,
+  "macro": 0.6663047729568538
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W8_F4_cls": {
+  "n": 94,
+  "within": 0.6879296335920697,
+  "macro": 0.6965546892398398
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W8_F4_cls_dec": {
+  "n": 94,
+  "within": 0.6045552813351684,
+  "macro": 0.586281817346872
+ },
+ "ucf_val/Qwen3-VL-4B-Instruct/W8_F4_dec": {
+  "n": 94,
+  "within": 0.6049728108250937,
+  "macro": 0.6149960080645308
+ },
+ "ucf_val/Qwen3-VL-8B-Instruct/W8_F4_cls": {
+  "n": 94,
+  "within": 0.7114624004069022,
+  "macro": 0.7095473868321588
+ },
+ "ucf_val/Qwen3-VL-8B-Instruct/W8_F4_cls_dec": {
+  "n": 94,
+  "within": 0.5777651618282095,
+  "macro": 0.5811956203750615
+ },
+ "_meta": {
+  "git": "4724bef-dirty",
+  "time": "2026-12-03 17:03:54",
+  "note": "diagnostic; SH masks of training videos; UCF caption-derived val labels"
+ }
+}

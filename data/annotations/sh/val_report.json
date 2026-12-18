@@ -1,0 +1,7 @@
+{
+ "ds": "sh",
+ "n_val": 24,
+ "n_val_abn": 6,
+ "n_train_sub": 214,
+ "n_train_sub_abn": 57
+}

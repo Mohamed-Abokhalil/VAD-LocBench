@@ -1,0 +1,36 @@
+diff -ru a/src/eval.py b/src/eval.py
+--- a/src/eval.py	2026-12-10 14:34:57.240137800 +0900
++++ b/src/eval.py	2026-12-10 14:34:57.253138300 +0900
+@@ -4,7 +4,7 @@
+ import pyrootutils
+ from omegaconf import DictConfig
+ from pytorch_lightning import LightningDataModule, LightningModule, Trainer
+-from pytorch_lightning.loggers import LightningLoggerBase
++from pytorch_lightning.loggers import Logger as LightningLoggerBase
+ 
+ pyrootutils.setup_root(__file__, indicator=".project-root", pythonpath=True)
+ # ------------------------------------------------------------------------------------ #
+diff -ru a/src/train.py b/src/train.py
+--- a/src/train.py	2026-12-10 14:34:57.287106900 +0900
++++ b/src/train.py	2026-12-10 14:34:57.314318100 +0900
+@@ -6,7 +6,7 @@
+ import torch
+ from omegaconf import DictConfig
+ from pytorch_lightning import Callback, LightningDataModule, LightningModule, Trainer
+-from pytorch_lightning.loggers import LightningLoggerBase
++from pytorch_lightning.loggers import Logger as LightningLoggerBase
+ 
+ # from pytorch_lightning.strategies.ddp import DDPStrategy
+ 
+diff -ru a/src/utils/instantiators.py b/src/utils/instantiators.py
+--- a/src/utils/instantiators.py	2026-12-10 14:34:57.348547600 +0900
++++ b/src/utils/instantiators.py	2026-12-10 14:34:57.375384000 +0900
+@@ -3,7 +3,7 @@
+ import hydra
+ from omegaconf import DictConfig
+ from pytorch_lightning import Callback
+-from pytorch_lightning.loggers import LightningLoggerBase
++from pytorch_lightning.loggers import Logger as LightningLoggerBase
+ 
+ from src.utils import pylogger
+ 

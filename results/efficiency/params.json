@@ -1,0 +1,12 @@
+{
+ "lfnet_m0_params_total": 1548810,
+ "lfnet_m0_params_used_in_mil_mode": 1416961,
+ "vadclip_ucf_params_total": 162263043,
+ "vadclip_ucf_params_excl_frozen_clip": 12642306,
+ "dsanet_ucf_params_total": 343372356,
+ "dsanet_ucf_params_excl_frozen_clip": 193751619,
+ "_meta": {
+  "git": "374d99b-dirty",
+  "time": "2026-12-03 00:54:44"
+ }
+}

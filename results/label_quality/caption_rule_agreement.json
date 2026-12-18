@@ -1,0 +1,357 @@
+{
+ "n_anomalous_test_videos": 140,
+ "caption_rule": {
+  "pooled": {
+   "precision": 0.5674960636668416,
+   "recall": 0.6295389733840304,
+   "f1": 0.5969096613921733,
+   "iou": 0.42542496727932616
+  },
+  "per_video_mean": {
+   "precision": 0.5542160045173854,
+   "recall": 0.7250366987773653,
+   "f1": 0.5695508356738255,
+   "iou": 0.4470266876821428
+  },
+  "per_video_median": {
+   "precision": 0.5985021165744058,
+   "recall": 0.8342171717171717,
+   "f1": 0.6110256410256409,
+   "iou": 0.43992557150451883
+  },
+  "per_video_mean_nonempty": {
+   "precision": 0.5833852679130374,
+   "recall": 0.7631965250288055,
+   "f1": 0.5995271954461321,
+   "iou": 0.4705544080864661
+  },
+  "n_nonempty": 133,
+  "frac_mixed_agree": 0.95,
+  "frac_iou_ge_0_5": 0.44285714285714284,
+  "frac_overlap_any": 0.9285714285714286,
+  "per_class_iou_mean": {
+   "Abuse": [
+    0.4262778023272942,
+    2
+   ],
+   "Arrest": [
+    0.38782943772516715,
+    5
+   ],
+   "Arson": [
+    0.31377636783782664,
+    9
+   ],
+   "Assault": [
+    0.6104863153521372,
+    3
+   ],
+   "Burglary": [
+    0.5344175293391588,
+    13
+   ],
+   "Explosion": [
+    0.5495497177074652,
+    21
+   ],
+   "Fighting": [
+    0.7294553131298481,
+    5
+   ],
+   "RoadAccidents": [
+    0.4082985395983799,
+    23
+   ],
+   "Robbery": [
+    0.6232161101588624,
+    5
+   ],
+   "Shooting": [
+    0.3518481572142543,
+    23
+   ],
+   "Shoplifting": [
+    0.37160283570606056,
+    21
+   ],
+   "Stealing": [
+    0.4716718019663289,
+    5
+   ],
+   "Vandalism": [
+    0.44797311391276773,
+    5
+   ]
+  }
+ },
+ "lexicon_v1": {
+  "pooled": {
+   "precision": 0.3975398549615985,
+   "recall": 0.46311787072243343,
+   "f1": 0.42783049675362095,
+   "iou": 0.2721274620008797
+  },
+  "per_video_mean": {
+   "precision": 0.43862744887524896,
+   "recall": 0.593804794928178,
+   "f1": 0.4151624792863077,
+   "iou": 0.3086458959465977
+  },
+  "per_video_median": {
+   "precision": 0.37598173515981737,
+   "recall": 0.7191025503929851,
+   "f1": 0.41565452091767885,
+   "iou": 0.26236559139784943
+  },
+  "per_video_mean_nonempty": {
+   "precision": 0.4992507548173564,
+   "recall": 0.6758753763410157,
+   "f1": 0.4725426593502689,
+   "iou": 0.35130427180913565
+  },
+  "n_nonempty": 123,
+  "frac_mixed_agree": 0.8785714285714286,
+  "frac_iou_ge_0_5": 0.2785714285714286,
+  "frac_overlap_any": 0.8357142857142857
+ },
+ "all_captions": {
+  "pooled": {
+   "precision": 0.19788960712056222,
+   "recall": 0.8173597908745247,
+   "f1": 0.31863502349614264,
+   "iou": 0.18950973045643885
+  },
+  "per_video_mean": {
+   "precision": 0.24069810701488917,
+   "recall": 0.8984917522079858,
+   "f1": 0.3359541852218866,
+   "iou": 0.22553607016122051
+  },
+  "per_video_median": {
+   "precision": 0.1756103252907391,
+   "recall": 1.0,
+   "f1": 0.2814699026463732,
+   "iou": 0.1637955369346883
+  },
+  "per_video_mean_nonempty": {
+   "precision": 0.24069810701488917,
+   "recall": 0.8984917522079858,
+   "f1": 0.3359541852218866,
+   "iou": 0.22553607016122051
+  },
+  "n_nonempty": 140,
+  "frac_mixed_agree": 1.0,
+  "frac_iou_ge_0_5": 0.06428571428571428,
+  "frac_overlap_any": 1.0
+ },
+ "whole_video": {
+  "pooled": {
+   "precision": 0.18217081111034147,
+   "recall": 1.0,
+   "f1": 0.3081971055252827,
+   "iou": 0.18217081111034147
+  },
+  "per_video_mean": {
+   "precision": 0.20364010961898613,
+   "recall": 1.0,
+   "f1": 0.3086152748050378,
+   "iou": 0.20364010961898613
+  },
+  "per_video_median": {
+   "precision": 0.1425269645608629,
+   "recall": 1.0,
+   "f1": 0.24949395746015057,
+   "iou": 0.1425269645608629
+  },
+  "per_video_mean_nonempty": {
+   "precision": 0.20364010961898613,
+   "recall": 1.0,
+   "f1": 0.3086152748050378,
+   "iou": 0.20364010961898613
+  },
+  "n_nonempty": 140,
+  "frac_mixed_agree": 1.0,
+  "frac_iou_ge_0_5": 0.07142857142857142,
+  "frac_overlap_any": 1.0
+ },
+ "n_score_files": 34,
+ "downstream_within": {
+  "n_score_files": 14,
+  "spearman": 0.8637362637362638,
+  "kendall": 0.7142857142857144,
+  "spearman_ci": [
+   0.5132520490180552,
+   0.9865771812080537
+  ],
+  "perm_p": 0.0004997501249375312,
+  "mean_abs_diff": 0.040435088050403224
+ },
+ "downstream_macro": {
+  "n_score_files": 14,
+  "spearman": 0.9384615384615385,
+  "kendall": 0.8461538461538461,
+  "spearman_ci": [
+   0.6919123695826646,
+   1.0
+  ],
+  "perm_p": 0.0004997501249375312,
+  "mean_abs_diff": 0.032073360140221815
+ },
+ "pairwise_within_lt1pt": {
+  "n_pairs": 21,
+  "agreement": 0.5714285714285714
+ },
+ "pairwise_within_lt2pt": {
+  "n_pairs": 42,
+  "agreement": 0.7142857142857143
+ },
+ "pairwise_within_lt5pt": {
+  "n_pairs": 70,
+  "agreement": 0.8142857142857143
+ },
+ "pairwise_macro_lt1pt": {
+  "n_pairs": 15,
+  "agreement": 0.6666666666666666
+ },
+ "pairwise_macro_lt2pt": {
+  "n_pairs": 26,
+  "agreement": 0.7692307692307693
+ },
+ "pairwise_macro_lt5pt": {
+  "n_pairs": 65,
+  "agreement": 0.8923076923076924
+ },
+ "downstream_rows": [
+  {
+   "file": "vadclip",
+   "name": "VadCLIP",
+   "n_runs": 1,
+   "within_official": 0.72900262662908,
+   "within_caption": 0.6923616818452893,
+   "macro_official": 0.6653309576228063,
+   "macro_caption": 0.6409494173573161
+  },
+  {
+   "file": "dsanet",
+   "name": "DSANet",
+   "n_runs": 1,
+   "within_official": 0.7367499141633451,
+   "within_caption": 0.6907521379418768,
+   "macro_official": 0.6991277466349329,
+   "macro_caption": 0.6614702050294347
+  },
+  {
+   "file": "desc",
+   "name": "DeSC",
+   "n_runs": 1,
+   "within_official": 0.7433481156035588,
+   "within_caption": 0.6993198541589514,
+   "macro_official": 0.6994574230605975,
+   "macro_caption": 0.6692349053346583
+  },
+  {
+   "file": "setas",
+   "name": "SETAS-VAD",
+   "n_runs": 1,
+   "within_official": 0.7140576829479236,
+   "within_caption": 0.6838866176018661,
+   "macro_official": 0.6957546313318683,
+   "macro_caption": 0.6671792576585482
+  },
+  {
+   "file": "anomalyclip",
+   "name": "AnomalyCLIP",
+   "n_runs": 1,
+   "within_official": 0.704211871446196,
+   "within_caption": 0.6350523914263453,
+   "macro_official": 0.7036907017422004,
+   "macro_caption": 0.6524788010651571
+  },
+  {
+   "file": "rtfm",
+   "name": "RTFM$^\\dagger$",
+   "n_runs": 3,
+   "within_official": 0.5904242101689506,
+   "within_caption": 0.5599806055392372,
+   "macro_official": 0.6565372210185897,
+   "macro_caption": 0.6109159742469058
+  },
+  {
+   "file": "vadclip_rt",
+   "name": "VadCLIP$^\\dagger$",
+   "n_runs": 3,
+   "within_official": 0.7131094570522073,
+   "within_caption": 0.6622277715473247,
+   "macro_official": 0.662866480947555,
+   "macro_caption": 0.6335249956512599
+  },
+  {
+   "file": "dsanet_rt",
+   "name": "DSANet$^\\dagger$",
+   "n_runs": 3,
+   "within_official": 0.7265313295418774,
+   "within_caption": 0.6858501226558449,
+   "macro_official": 0.6910894842113168,
+   "macro_caption": 0.6621873936135528
+  },
+  {
+   "file": "refinevad",
+   "name": "RefineVAD$^\\dagger$",
+   "n_runs": 3,
+   "within_official": 0.6800885595382423,
+   "within_caption": 0.6442597665495887,
+   "macro_official": 0.674103359318026,
+   "macro_caption": 0.6425833825045454
+  },
+  {
+   "file": "vadclip_T",
+   "name": "VadCLIP$^\\dagger$+T",
+   "n_runs": 3,
+   "within_official": 0.7312827752473328,
+   "within_caption": 0.7050273839460367,
+   "macro_official": 0.714247631349619,
+   "macro_caption": 0.6922492617925466
+  },
+  {
+   "file": "dsanet_T",
+   "name": "DSANet$^\\dagger$+T",
+   "n_runs": 3,
+   "within_official": 0.7375249992521332,
+   "within_caption": 0.7041048876146591,
+   "macro_official": 0.7392740665976635,
+   "macro_caption": 0.7160796978634676
+  },
+  {
+   "file": "lfmil",
+   "name": "LF-MIL",
+   "n_runs": 5,
+   "within_official": 0.7417191221350666,
+   "within_caption": 0.7003749819269977,
+   "macro_official": 0.7173861756559647,
+   "macro_caption": 0.6954899209504299
+  },
+  {
+   "file": "lfmil_T",
+   "name": "LF-MIL+T",
+   "n_runs": 5,
+   "within_official": 0.7543814801186224,
+   "within_caption": 0.7259306102694376,
+   "macro_official": 0.7467287103528847,
+   "macro_caption": 0.7247336870788182
+  },
+  {
+   "file": "vlm_zeroshot",
+   "name": "Qwen3-VL-4B zero-shot",
+   "n_runs": 1,
+   "within_official": 0.7392311775051913,
+   "within_caption": 0.6864432756206269,
+   "macro_official": 0.7728960074366799,
+   "macro_caption": 0.7203866551709585
+  }
+ ],
+ "_meta": {
+  "git": "bce915f-dirty",
+  "time": "2026-12-04 13:05:07",
+  "note": "P0-3: caption rule vs official UCF test GT; labels committed before comparison"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "n_val": 190,
+ "n_anom": 94,
+ "pos_rate_in_anom": 0.3613372545964475,
+ "iou_vs_lexicon_mean": 0.6357645440070516
+}

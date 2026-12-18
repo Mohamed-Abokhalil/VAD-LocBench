@@ -1,0 +1,12 @@
+{
+ "n_train": 238,
+ "n_train_abn": 63,
+ "n_test": 199,
+ "n_test_abn": 44,
+ "test_frames": 142912,
+ "legacy_frames": 142912,
+ "legacy_equal": true,
+ "clip_len_mismatch": 0,
+ "clip_len_mismatch_examples": [],
+ "pos_rate": 0.05617442901925661
+}

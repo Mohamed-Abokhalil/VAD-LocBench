@@ -1,0 +1,11 @@
+{
+ "n_train": 1610,
+ "n_train_abn": 810,
+ "n_test": 290,
+ "n_test_abn": 140,
+ "test_frames": 1109888,
+ "legacy_frames": 1109888,
+ "legacy_equal": true,
+ "n_raw": 290,
+ "pos_rate": 0.07582747087994464
+}

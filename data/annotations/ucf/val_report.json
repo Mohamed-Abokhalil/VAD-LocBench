@@ -1,0 +1,10 @@
+{
+ "ds": "ucf",
+ "n_val": 190,
+ "n_val_abn": 94,
+ "n_train_sub": 1420,
+ "n_train_sub_abn": 716,
+ "no_match": 41,
+ "not_in_uca": 6,
+ "val_pos_rate_in_anom": 0.24815947335618574
+}

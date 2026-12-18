@@ -1,0 +1,72 @@
+{
+ "knn1": {
+  "micro_auroc": 0.6559739541984407,
+  "micro_ap": 0.316423501393589,
+  "within_auroc": 0.4539125743258975,
+  "cross_auroc": 0.656117603006157,
+  "macro_auroc": 0.4760494502043933,
+  "event_map_avg": 0.021450003736919146,
+  "n_mixed_videos": 475.0,
+  "within_auroc_ci_lo": 0.40037899584344866,
+  "within_auroc_ci_hi": 0.5080137693703535,
+  "macro_auroc_ci_lo": 0.45854984212595323,
+  "macro_auroc_ci_hi": 0.49360007310404397
+ },
+ "knn10": {
+  "micro_auroc": 0.6575125310552817,
+  "micro_ap": 0.31865095514843944,
+  "within_auroc": 0.4520646930856163,
+  "cross_auroc": 0.6576585873525853,
+  "macro_auroc": 0.4707411676237962,
+  "event_map_avg": 0.021967214865336836,
+  "n_mixed_videos": 475.0,
+  "within_auroc_ci_lo": 0.40040819891427953,
+  "within_auroc_ci_hi": 0.5062542985498176,
+  "macro_auroc_ci_lo": 0.45296146426729766,
+  "macro_auroc_ci_hi": 0.4884129123231667
+ },
+ "self_sal": {
+  "micro_auroc": 0.5049032107529966,
+  "micro_ap": 0.21738562307805992,
+  "within_auroc": 0.3827259943636371,
+  "cross_auroc": 0.5049900685754835,
+  "macro_auroc": 0.443948645864584,
+  "event_map_avg": 0.014808050889301427,
+  "n_mixed_videos": 475.0,
+  "within_auroc_ci_lo": 0.3184055794087235,
+  "within_auroc_ci_hi": 0.4592591900347193,
+  "macro_auroc_ci_lo": 0.42414456210780427,
+  "macro_auroc_ci_hi": 0.4629423006061371
+ },
+ "local_sal": {
+  "micro_auroc": 0.5464778946524688,
+  "micro_ap": 0.2398873759780385,
+  "within_auroc": 0.48684797876030994,
+  "cross_auroc": 0.5465202865550062,
+  "macro_auroc": 0.48946650542686715,
+  "event_map_avg": 0.016976714995667434,
+  "n_mixed_videos": 475.0,
+  "within_auroc_ci_lo": 0.44896079363201696,
+  "within_auroc_ci_hi": 0.5240885988914745,
+  "macro_auroc_ci_lo": 0.4706033115702647,
+  "macro_auroc_ci_hi": 0.507347090397805
+ },
+ "zs": {
+  "micro_auroc": 0.7368940701454795,
+  "micro_ap": 0.41937855965675813,
+  "within_auroc": 0.699944397094366,
+  "cross_auroc": 0.7369203382848074,
+  "macro_auroc": 0.6820397043557004,
+  "event_map_avg": 0.05336967861815114,
+  "n_mixed_videos": 475.0,
+  "within_auroc_ci_lo": 0.6634749078304549,
+  "within_auroc_ci_hi": 0.7350000440078129,
+  "macro_auroc_ci_lo": 0.6661366021729332,
+  "macro_auroc_ci_hi": 0.699451909713134
+ },
+ "_meta": {
+  "git": "feb88ca",
+  "time": "2026-12-03 11:52:48",
+  "note": "post-freeze test-set analysis; not used for selection"
+ }
+}

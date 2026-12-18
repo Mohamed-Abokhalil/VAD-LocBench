@@ -1,0 +1,39 @@
+--- a/xd_train.py	2026-12-10 14:35:04.186928500 +0900
++++ b/xd_train.py	2026-12-10 14:35:04.214041800 +0900
+@@ -41,9 +41,7 @@
+ def train(model, train_loader, test_loader, args, label_map: dict, device):
+     model.to(device)
+ 
+-    gt = np.load(args.gt_path)
+-    gtsegments = np.load(args.gt_segment_path, allow_pickle=True)
+-    gtlabels = np.load(args.gt_label_path, allow_pickle=True)
++    gt = gtsegments = gtlabels = None  # [LF patch]
+ 
+     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+     scheduler = MultiStepLR(optimizer, args.scheduler_milestones, args.scheduler_rate)
+@@ -96,9 +94,9 @@
+                 print('epoch: ', e+1, '| step: ', step, '| loss1: ', loss_total1 / (i+1), '| loss2: ', loss_total2 / (i+1), '| loss3: ', loss3.item())
+                 
+         scheduler.step()
+-        AUC, AP, mAP = test(model, test_loader, args.visual_length, prompt_text, gt, gtsegments, gtlabels, device)
++        pass  # [LF patch] test evaluation removed (no test-based selection)
+ 
+-        if AP > ap_best:
++        if False:  # [LF patch] no best-on-test selection
+             ap_best = AP 
+             checkpoint = {
+                 'epoch': e,
+@@ -107,11 +105,9 @@
+                 'ap': ap_best}
+             torch.save(checkpoint, args.checkpoint_path)
+ 
+-        checkpoint = torch.load(args.checkpoint_path)
+-        model.load_state_dict(checkpoint['model_state_dict'])
++        pass  # [LF patch] removed per-epoch reload of the best-on-test checkpoint
+ 
+-    checkpoint = torch.load(args.checkpoint_path)
+-    torch.save(checkpoint['model_state_dict'], args.model_path)
++    torch.save(model.state_dict(), args.model_path)  # [LF patch] final iterate
+ 
+ def setup_seed(seed):
+     torch.manual_seed(seed)
